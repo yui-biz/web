@@ -62,7 +62,8 @@
     .multi-input.zipcode input { width: calc(40% - 5px); }
     .multi-input.zipcode .btn-address-search { width: 20%; padding: 10px 0; margin-left: 5px; }
     .multi-input.tel input { width: calc(33.33% - 5px); }
-    .multi-input.id-split input { width: auto; flex: 1; }
+    /* 入力欄は中身の幅より縮めないと狭い画面（360px以下）でカードからはみ出す */
+    .multi-input.id-split input { width: 0; min-width: 0; flex: 1 1 0; }
     .multi-input .input-separator { margin: 0 2px; }
     .required-tag, .optional-tag { margin-left: 5px; }
   }
