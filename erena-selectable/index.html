@@ -46,6 +46,9 @@
   .multi-input { display: flex; align-items: center; }
   .multi-input input { width: 60px; text-align: center; }
   .multi-input .input-separator { margin: 0 5px; }
+  .multi-input.id-split .id-fixed { display: inline-block; padding: 10px 0; width: 3.2em; text-align: center; border: 1px solid #ccc; border-radius: 4px; background: #f0f0f0; color: #333; font-size: 16px; font-weight: bold; box-sizing: border-box; flex: none; }
+  .multi-input.id-split .id-fixed.id-letter { width: 2.6em; }
+  .multi-input.id-split input { width: 7em; text-align: center; font-size: 18px; letter-spacing: 0.15em; font-variant-numeric: tabular-nums; }
   .required-tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; color: white; background-color: #D9534F; margin-left: 8px; vertical-align: middle; }
   .optional-tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; color: white; background-color: #6c757d; margin-left: 8px; vertical-align: middle; }
   @media (max-width: 600px) {
@@ -59,6 +62,7 @@
     .multi-input.zipcode input { width: calc(40% - 5px); }
     .multi-input.zipcode .btn-address-search { width: 20%; padding: 10px 0; margin-left: 5px; }
     .multi-input.tel input { width: calc(33.33% - 5px); }
+    .multi-input.id-split input { width: auto; flex: 1; }
     .multi-input .input-separator { margin: 0 2px; }
     .required-tag, .optional-tag { margin-left: 5px; }
   }
@@ -87,26 +91,36 @@
         </div>
         <div class="form-section">
           <div class="form-row">
-            <label for="idCode1">お客様のIDコード（半角英数字） <span class="required-tag">必須</span></label>
-            <input type="text" id="idCode1" name="idCode1" class="long-input" required autocomplete="off">
+            <label for="idCode1">お客様のIDコード（数字4桁） <span class="required-tag">必須</span></label>
+            <div class="multi-input id-split">
+              <span class="id-fixed id-letter">T</span><span class="input-separator">-</span><span class="id-fixed">262</span><span class="input-separator">-</span><input type="text" id="idCode1" name="idCode1" required autocomplete="off" inputmode="numeric" maxlength="12" placeholder="0001" aria-label="IDコードの数字4桁">
+            </div>
           </div>
           <div class="form-row">
-            <label for="idCode2">お客様のIDコード（半角英数字） <span class="optional-tag">任意</span></label>
-            <input type="text" id="idCode2" name="idCode2" class="long-input" autocomplete="off">
+            <label for="idCode2">お客様のIDコード（数字4桁） <span class="optional-tag">任意</span></label>
+            <div class="multi-input id-split">
+              <span class="id-fixed id-letter">T</span><span class="input-separator">-</span><span class="id-fixed">262</span><span class="input-separator">-</span><input type="text" id="idCode2" name="idCode2" autocomplete="off" inputmode="numeric" maxlength="12" aria-label="IDコードの数字4桁">
+            </div>
           </div>
           <div class="form-row">
-            <label for="idCode3">お客様のIDコード（半角英数字） <span class="optional-tag">任意</span></label>
-            <input type="text" id="idCode3" name="idCode3" class="long-input" autocomplete="off">
+            <label for="idCode3">お客様のIDコード（数字4桁） <span class="optional-tag">任意</span></label>
+            <div class="multi-input id-split">
+              <span class="id-fixed id-letter">T</span><span class="input-separator">-</span><span class="id-fixed">262</span><span class="input-separator">-</span><input type="text" id="idCode3" name="idCode3" autocomplete="off" inputmode="numeric" maxlength="12" aria-label="IDコードの数字4桁">
+            </div>
           </div>
           <div class="form-row">
-            <label for="idCode4">お客様のIDコード（半角英数字） <span class="optional-tag">任意</span></label>
-            <input type="text" id="idCode4" name="idCode4" class="long-input" autocomplete="off">
+            <label for="idCode4">お客様のIDコード（数字4桁） <span class="optional-tag">任意</span></label>
+            <div class="multi-input id-split">
+              <span class="id-fixed id-letter">T</span><span class="input-separator">-</span><span class="id-fixed">262</span><span class="input-separator">-</span><input type="text" id="idCode4" name="idCode4" autocomplete="off" inputmode="numeric" maxlength="12" aria-label="IDコードの数字4桁">
+            </div>
           </div>
           <div class="form-row">
-            <label for="idCode5">お客様のIDコード（半角英数字） <span class="optional-tag">任意</span></label>
-            <input type="text" id="idCode5" name="idCode5" class="long-input" autocomplete="off">
+            <label for="idCode5">お客様のIDコード（数字4桁） <span class="optional-tag">任意</span></label>
+            <div class="multi-input id-split">
+              <span class="id-fixed id-letter">T</span><span class="input-separator">-</span><span class="id-fixed">262</span><span class="input-separator">-</span><input type="text" id="idCode5" name="idCode5" autocomplete="off" inputmode="numeric" maxlength="12" aria-label="IDコードの数字4桁">
+            </div>
           </div>
-          <div class="note">※「WEBお申込み方法のご案内」に記載されているお客様のIDコードを入力してください。</div>
+          <div class="note">※「WEBお申込み方法のご案内」に記載されているIDコード（例：T-262-0001）の、最後の数字4桁を入力してください。2枚以上ご購入の方は、2つ目以降の欄にご入力ください。</div>
         </div>
         <div class="form-section">
           <div class="form-row">
@@ -277,21 +291,29 @@
   // ページを開いた時刻。開いてすぐの送信は機械とみなして GAS が断る
   let pageOpenedAt = Date.now();
 
-  // お客様IDコード：夏（HIMAWARI=H／AJISAI=A）は 261、冬（TSUBAKI 店頭=T／優良顧客=Z）は 262
-  const ID_PATTERN = /^([AH]-261|[TZ]-262)-\d{4}$/;
+  // お客様IDコード：冬（TSUBAKI 店頭）は T-262-dddd。画面では「T」「262」を固定で見せ、数字4桁だけ入れてもらう（2026-11-30）
+  // 送る値は従来どおり T-262-dddd（GAS の検査はそのまま）。夏（H/A-261）・優良顧客（Z-262）はこのフォームでは受けない
+  const ID_PREFIX = 'T-262-';
   const ID_FIELDS = ['idCode1', 'idCode2', 'idCode3', 'idCode4', 'idCode5'];
 
-  // 全角・小文字・ダッシュ違い・ハイフン抜けを揃える（Ａ–261-0200 / h2611296 → A-261-0200 / H-261-1296）
-  // 桁が足りないもの（A-261-139）は 0139 か 1390 か分からないので直さず、検査で止める
-  function normalizeIdCode(s) {
+  // 欄に入るのは数字4桁。全角は半角に。ID全体（T-262-0001 / t2620001）を貼られたら4桁だけ取り出す
+  // 桁が足りないもの（139）は 0139 か 1390 か分からないので直さず、検査で止める
+  function normalizeIdDigits(s) {
     const t = String(s || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const m = t.match(/^([A-Z])(\d{3})(\d{4})$/);
-    return m ? m[1] + '-' + m[2] + '-' + m[3] : String(s || '').trim();
+    const m = t.match(/^T262(\d{4})$/);
+    return m ? m[1] : t;
+  }
+
+  // 欄の数字から送る ID を組み立てる（空なら空）
+  function fullIdCode(id) {
+    const v = document.getElementById(id).value;
+    return v ? ID_PREFIX + v : '';
   }
 
   function setIdError(id, message) {
     const input = document.getElementById(id);
-    let msg = input.parentNode.querySelector('.field-error');
+    const row = input.closest('.form-row');
+    let msg = row.querySelector('.field-error');
     if (!message) {
       input.classList.remove('input-error');
       if (msg) msg.remove();
@@ -301,22 +323,22 @@
     if (!msg) {
       msg = document.createElement('div');
       msg.className = 'field-error';
-      input.parentNode.appendChild(msg);
+      row.appendChild(msg);
     }
     msg.textContent = message;
   }
 
-  // 形・重複・夏冬の混在を確かめ、各欄の下に理由を出す。問題がなければ true
+  // 数字4桁か・重複がないかを確かめ、各欄の下に理由を出す。問題がなければ true
   function validateIdCodes() {
     const seen = {};
     let ok = true;
     ID_FIELDS.forEach(id => {
       const input = document.getElementById(id);
-      input.value = normalizeIdCode(input.value);
+      input.value = normalizeIdDigits(input.value);
       const v = input.value;
       let message = '';
-      if (v && !ID_PATTERN.test(v)) {
-        message = 'IDコードの形が違います。「WEBお申込み方法のご案内」に記載のとおり、「T-262-0001」の形でご入力ください。';
+      if (v && !/^\d{4}$/.test(v)) {
+        message = 'IDコードの最後の数字4桁を入力してください。';
       } else if (v && seen[v]) {
         message = '同じIDコードがすでに入力されています。';
       }
@@ -324,19 +346,12 @@
       setIdError(id, message);
       if (message) ok = false;
     });
-    const seasons = Object.keys(seen).filter(v => ID_PATTERN.test(v)).map(v => v.slice(2, 5));
-    if (ok && new Set(seasons).size > 1) {
-      ID_FIELDS.forEach(id => {
-        if (document.getElementById(id).value) setIdError(id, '夏と冬のIDコードは一緒に送れません。分けてご入力ください。');
-      });
-      ok = false;
-    }
     return ok;
   }
 
   ID_FIELDS.forEach(id => {
     document.getElementById(id).addEventListener('blur', e => {
-      e.target.value = normalizeIdCode(e.target.value);
+      e.target.value = normalizeIdDigits(e.target.value);
     });
   });
 
@@ -375,11 +390,11 @@
     }
 
     formDataGlobal = {
-      idCode1: document.getElementById('idCode1').value,
-      idCode2: document.getElementById('idCode2').value,
-      idCode3: document.getElementById('idCode3').value,
-      idCode4: document.getElementById('idCode4').value,
-      idCode5: document.getElementById('idCode5').value,
+      idCode1: fullIdCode('idCode1'),
+      idCode2: fullIdCode('idCode2'),
+      idCode3: fullIdCode('idCode3'),
+      idCode4: fullIdCode('idCode4'),
+      idCode5: fullIdCode('idCode5'),
       name: document.getElementById('name').value,
       furigana: document.getElementById('furigana').value,
       zipcode: document.getElementById('zipcode1').value + '-' + document.getElementById('zipcode2').value,
