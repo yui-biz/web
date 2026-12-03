@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>エレナ カタログギフト お申し込みフォーム</title>
-    <meta name="app-build" content="20261120a"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
+    <meta name="app-build" content="20261203a"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
 <style>
   /* 基本スタイル */
   body { font-family: sans-serif; background-color: #f5f5f5; margin: 0; padding: 0; }
@@ -2326,7 +2326,7 @@
    * 最早お届け日を算出（GAS computeEarliestDelivery_ と同一ロジック）。
    * リードタイム(営業日換算 or 暦日)と着日指定最小日数の両方を満たす最も早い日。
    */
-  function computeEarliestDate(orderDate, leadDays, skipHolidays, minDays) {
+  function computeEarliestDate(orderDate, leadDays, skipHolidays, minDays, minSkipHolidays) {
     const lead = new Date(orderDate.getTime());
     let added = 0;
     while (added < leadDays) {
@@ -2337,14 +2337,23 @@
       }
       added++;
     }
+    // 着日指定最小日数（冬の「土日祝を 含まない」は営業日で数える）
     const minD = new Date(orderDate.getTime());
-    minD.setDate(minD.getDate() + (minDays || 0));
+    let addedMin = 0;
+    while (addedMin < (minDays || 0)) {
+      minD.setDate(minD.getDate() + 1);
+      if (minSkipHolidays) {
+        const dow2 = minD.getDay();
+        if (dow2 === 0 || dow2 === 6 || jpHolidaySet.has(ymd(minD))) continue;
+      }
+      addedMin++;
+    }
     return lead.getTime() >= minD.getTime() ? lead : minD;
   }
 
   // === バージョン更新検知（開きっぱなしの古いタブが古いJSを実行し続ける問題への対策） ===
   // head の <meta name="app-build"> と必ず同じ値にする。デプロイのたびに両方更新すること。
-  const APP_BUILD = '20261120a';
+  const APP_BUILD = '20261203a';
   // WEBEDI計上/問屋報告の操作（ボタン・計上待ちの件数・一括計上・詳細の表示）を出すか。
   // 2026夏は全メーカーで使われなかったため、2026冬から出さない（saito 2026-10-20）。
   // メーカー様向けご案内（冬版）からも外した。戻すときは true にする（サーバー側の記録はそのまま）
@@ -4048,6 +4057,9 @@
       // 着日指定の締切（2026冬は12/8受付分まで）を過ぎた商品は、サーバーが締切日を添えて指定不可で返す
       option.dataset.dateSpecClosedUntil = product.dateSpecClosedUntil || '';
       option.dataset.dateSpecMinDays = product.dateSpecMinDays != null ? product.dateSpecMinDays : 0;
+      option.dataset.dateSpecMinSkip = product.dateSpecMinSkipHolidays ? '1' : '0';
+      // メーカーの年末年始休業でお届けできない期間（例 4004: 2026-12-30〜2027-01-05）
+      option.dataset.deliveryBlocked = product.deliveryBlocked ? product.deliveryBlocked.join(',') : '';
       option.dataset.noshiAvailable = product.noshiAvailable !== false ? '1' : '0';
       option.dataset.orderDeadline = product.orderDeadline || '';
       if (product.orderDeadline) {
@@ -4126,6 +4138,8 @@
     const leadDays = hasProduct ? (parseInt(opt.dataset.leadDays, 10) || 14) : 14;
     const skipHolidays = !hasProduct || opt.dataset.skipHolidays !== '0';
     const minDays = hasProduct ? (parseInt(opt.dataset.dateSpecMinDays, 10) || 0) : 0;
+    const minSkip = hasProduct && opt.dataset.dateSpecMinSkip === '1';
+    const blocked = hasProduct && opt.dataset.deliveryBlocked ? opt.dataset.deliveryBlocked.split(',') : null;
     const dateSpec = !hasProduct || opt.dataset.dateSpecifiable !== '0';
     const noshiAvail = !hasProduct || opt.dataset.noshiAvailable !== '0';
 
@@ -4159,12 +4173,15 @@
       specifyRadio.parentElement.style.opacity = '';
       specifyRadio.parentElement.style.cursor = '';
       // メーカーのリードタイム（含まない=営業日換算で土日祝スキップ／含む=暦日）＋着日指定最小日数で最早お届け日を算出
-      const earliest = computeEarliestDate(new Date(), leadDays, skipHolidays, minDays);
+      const earliest = computeEarliestDate(new Date(), leadDays, skipHolidays, minDays, minSkip);
       const minStr = ymd(earliest);
       dateInput.min = minStr;
       if (dateInput.value && dateInput.value < minStr) dateInput.value = '';
       dateNote.style.color = '#666';
-      dateNote.textContent = '（最短お届け日: ' + minStr + '）';
+      const md = s => Number(s.split('-')[1]) + '/' + Number(s.split('-')[2]);
+      dateNote.textContent = '（最短お届け日: ' + minStr + '）' + (blocked ? '（' + md(blocked[0]) + '〜' + md(blocked[1]) + 'はメーカー休業のため指定不可）' : '');
+      dateInput.dataset.blocked = blocked ? blocked.join(',') : '';
+      if (blocked && dateInput.value >= blocked[0] && dateInput.value <= blocked[1]) dateInput.value = '';
     }
 
     // --- のし ---
@@ -4555,6 +4572,15 @@
     o.innerHTML = '<label><input type="radio" name="deliveryPref" value="none" checked onchange="toggleDeliveryDate(this)"> 指定しない</label><label><input type="radio" name="deliveryPref" value="specify" onchange="toggleDeliveryDate(this)"> 指定する</label>';
     const n = document.createElement("input");
     n.type = "date"; n.id = "deliveryDate"; n.style.display = "none";
+    // メーカー休業でお届けできない日を選んだら消して知らせる（サーバーの processForm でも弾く）
+    n.addEventListener("change", function() {
+      const b = (n.dataset.blocked || "").split(",");
+      if (b.length === 2 && n.value && n.value >= b[0] && n.value <= b[1]) {
+        const md = s => Number(s.split("-")[1]) + "/" + Number(s.split("-")[2]);
+        alert("メーカーの年末年始休業のため、" + md(b[0]) + "〜" + md(b[1]) + " はお届け日に指定できません。別の日付を選んでください");
+        n.value = "";
+      }
+    });
     const r = new Date;
     r.setDate(r.getDate() + 14);
     n.min = r.toISOString().split("T")[0];
