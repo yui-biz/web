@@ -1498,6 +1498,16 @@
     // 編集保存時に消えないようにする。
     const noshiListForEdit = (o.noshiType && NOSHI.indexOf(o.noshiType) === -1) ? NOSHI.concat([o.noshiType]) : NOSHI;
     const noshiOpts = noshiListForEdit.map(function(n) { return '<option value="' + escapeHtml(n) + '"' + (n === (o.noshiType || '') ? ' selected' : '') + '>' + (n ? escapeHtml(n) : 'なし') + '</option>'; }).join('');
+    // のし不可の商品は、新規の画面と同じくのし欄を選べなくする（2026-12-04 矢上店 26-W-0364 で変更画面から付いた）。
+    // 付いてしまっている注文は「なし」に戻して保存すれば外れる（サーバーも updateOrder で止める）
+    const noshiNg = o.noshiAvailable === false;
+    const noshiTypeHtml = noshiNg
+      ? '<select id="edit-noshiType" disabled><option value="" selected>なし</option></select>'
+        + '<span></span><div style="font-size:11px;color:#c00;">※この商品はのし対応不可です' + (o.noshiType && o.noshiType !== 'なし' ? '（保存するとのしは外れます）' : '') + '</div>'
+      : '<select id="edit-noshiType">' + noshiOpts + '</select>';
+    const noshiNameHtml = noshiNg
+      ? '<input type="text" id="edit-noshiName" value="" disabled>'
+      : '<input type="text" id="edit-noshiName" value="' + escapeHtml(o.noshiName || '') + '">';
 
     const html =
       '<div class="edit-form">' +
@@ -1509,8 +1519,8 @@
         '<label>商品名</label><span>' + escapeHtml(o.productName || '') + ' <small style="color:#999;">(編集不可)</small></span>' +
         '<label>数量</label><input type="number" id="edit-quantity" min="1" value="' + (o.quantity || 1) + '">' +
         '<label>希望配達日</label><input type="date" id="edit-deliveryDate" value="' + (o.deliveryDate || '') + '">' +
-        '<label>のしの種類</label><select id="edit-noshiType">' + noshiOpts + '</select>' +
-        '<label>のし名入れ</label><input type="text" id="edit-noshiName" value="' + escapeHtml(o.noshiName || '') + '">' +
+        '<label>のしの種類</label>' + noshiTypeHtml +
+        '<label>のし名入れ</label>' + noshiNameHtml +
 
         '<div class="section-divider-row">ご注文者</div>' +
         '<label>お名前</label><input type="text" id="edit-ordererName" value="' + escapeHtml(o.ordererName || '') + '">' +
