@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>エレナ カタログギフト お申し込みフォーム</title>
-    <meta name="app-build" content="20261203a"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
+    <meta name="app-build" content="20261207a"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
 <style>
   /* 基本スタイル */
   body { font-family: sans-serif; background-color: #f5f5f5; margin: 0; padding: 0; }
@@ -415,6 +415,7 @@
             <table class="orders-table" id="orders-table" style="display:none;">
               <thead>
                 <tr>
+                  <th>注文番号</th>
                   <th>申込日時</th>
                   <th>注文者</th>
                   <th>お届け先</th>
@@ -1204,10 +1205,12 @@
         const tr = document.createElement('tr');
         if (o.isTest) tr.classList.add('test-row');
         tr.innerHTML =
+          // 注文番号・商品番号はメーカーからの問い合わせと番号を合わせるため（2026-12-07）
+          '<td style="white-space:nowrap;">' + escapeHtml(o.orderNo || '') + '</td>' +
           '<td>' + (o.isTest ? '<span class="test-badge">TEST</span>' : '') + timeStr + '</td>' +
           '<td>' + escapeHtml(o.ordererName || '') + '</td>' +
           '<td>' + escapeHtml(o.recipientName || '') + '</td>' +
-          '<td>' + escapeHtml(o.productName || '') + cancelBadge(o) + '</td>' +
+          '<td>' + (o.productNo ? '<span style="color:#666;">' + escapeHtml(o.productNo) + '</span> ' : '') + escapeHtml(o.productName || '') + cancelBadge(o) + '</td>' +
           '<td>' + (o.quantity || '') + '</td>' +
           '<td>' + (o.deliveryDate || '指定なし') + '</td>' +
           '<td>' + shipBadge(o) + '</td>' +
@@ -1295,9 +1298,11 @@
     const testBanner = o.isTest ? '<div class="test-banner">テスト注文 — メーカーへの発注通知/未発送通知メールは送信されません</div>' : '';
     const html = testBanner + cancelStatusBanner(o) +
       '<dl>' +
+      '<dt>注文番号</dt><dd>' + escapeHtml(o.orderNo || '') + '</dd>' +
       '<dt>申込日時</dt><dd>' + dt.toLocaleString('ja-JP') + '</dd>' +
       '<dt>店舗</dt><dd>' + escapeHtml(o.store || '') + '</dd>' +
       '<dt>受付者社員番号</dt><dd>' + escapeHtml(o.staffId || '') + '</dd>' +
+      '<dt>商品番号</dt><dd>' + escapeHtml(o.productNo || '') + '</dd>' +
       '<dt>商品</dt><dd>' + escapeHtml(o.productName) + ' × ' + o.quantity + '</dd>' +
       '<dt>希望配達日</dt><dd>' + (o.deliveryDate || '指定なし') + '</dd>' +
       '<dt>のし</dt><dd>' + (o.noshiType || 'なし') + (o.noshiName ? ' / ' + escapeHtml(o.noshiName) : '') + '</dd>' +
@@ -2363,7 +2368,7 @@
 
   // === バージョン更新検知（開きっぱなしの古いタブが古いJSを実行し続ける問題への対策） ===
   // head の <meta name="app-build"> と必ず同じ値にする。デプロイのたびに両方更新すること。
-  const APP_BUILD = '20261203a';
+  const APP_BUILD = '20261207a';
   // WEBEDI計上/問屋報告の操作（ボタン・計上待ちの件数・一括計上・詳細の表示）を出すか。
   // 2026夏は全メーカーで使われなかったため、2026冬から出さない（saito 2026-10-20）。
   // メーカー様向けご案内（冬版）からも外した。戻すときは true にする（サーバー側の記録はそのまま）
