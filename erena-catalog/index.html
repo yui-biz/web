@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>エレナ カタログギフト お申し込みフォーム</title>
-    <meta name="app-build" content="20261207a"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
+    <meta name="app-build" content="20261207b"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
 <style>
   /* 基本スタイル */
   body { font-family: sans-serif; background-color: #f5f5f5; margin: 0; padding: 0; }
@@ -338,19 +338,30 @@
           <!-- アップデート情報（チェンジログ型）: 最新を上に表示し、旧項目は <details class="update-history"> の中へ移す。
                新しい更新を出すときは ①最新ブロックを差し替え ②直前の最新を update-history-item として履歴の先頭に移動 ③closeボタンの key を新しい日付に更新（閉じた人にも再表示される）。 -->
           <!-- ⚠️ 閉じた記録のキーは店舗/メーカーで別にする（同じキーだと片方を閉じたときもう片方も消える） -->
-          <div id="update-notice-store" class="update-notice" data-upd-key="erena_upd_store_20261120">
-            <button class="update-notice-close" onclick="closeUpdateNotice('update-notice-store','erena_upd_store_20261120')" title="閉じる">×</button>
-            <div class="update-notice-title">🆕 アップデート情報（2026/11/20）</div>
+          <div id="update-notice-store" class="update-notice" data-upd-key="erena_upd_store_20261207">
+            <button class="update-notice-close" onclick="closeUpdateNotice('update-notice-store','erena_upd_store_20261207')" title="閉じる">×</button>
+            <div class="update-notice-title">🆕 アップデート情報（2026/12/7）</div>
             <div class="update-notice-body">
-              <b>申し込み一覧の「発送状況」の表示が変わりました。</b><br>
-              ・<b>出荷準備中</b>（グレー）…メーカーがまだ出荷していないご注文です（これまでの「未発送」）。<br>
-              ・<b>出荷予定 11/20</b>（オレンジ）…メーカーが出荷日を決めているご注文です。表示の日付に出荷されます。<br>
-              ・<b>発送済</b>（緑）…出荷済みのご注文です。<br>
-              ・<b>運送会社・追跡番号は、出荷した日から表示されます。</b>出荷前の番号は運送会社のサイトで照会しても出てこないためです。<br>
-              ・発送完了のお知らせメールも、<b>出荷した日の朝</b>に届きます。
+              <b>お申し込み後の修正・取消は「申し込み確認・修正・取消」から可能です。</b><br>
+              ・発送前のご注文は、一覧の「確認・修正」→「編集」から、お届け先・のし・希望配達日などを修正可能です。<b>取消申請の前に、修正可能です。</b><br>
+              ・お申し込み完了画面の「この注文を確認・修正する」からも表示いただけます。<br>
+              <b>同じ購入者のご注文を続けて入力可能になりました。</b><br>
+              ・完了画面の「同じ購入者で続けて申し込む」を押すと、購入者情報が入力された状態で次のお申し込みを開始いただけます。<br>
+              <b>入力の確認を追加しました。</b><br>
+              ・のしの種類（不要な場合は「なし」）と希望配達日（「指定しない」「指定する」）は、毎回選択が必要です。<br>
+              ・電話番号は桁数を確認します（固定電話10桁・携帯電話11桁）。
             </div>
             <details class="update-history">
               <summary>これまでの更新履歴</summary>
+              <div class="update-history-item">
+                <div class="update-history-date">2026/11/20</div>
+                <b>申し込み一覧の「発送状況」の表示が変わりました。</b><br>
+                ・<b>出荷準備中</b>（グレー）…メーカーがまだ出荷していないご注文です（これまでの「未発送」）。<br>
+                ・<b>出荷予定 11/20</b>（オレンジ）…メーカーが出荷日を決めているご注文です。表示の日付に出荷されます。<br>
+                ・<b>発送済</b>（緑）…出荷済みのご注文です。<br>
+                ・<b>運送会社・追跡番号は、出荷した日から表示されます。</b>出荷前の番号は運送会社のサイトで照会しても出てこないためです。<br>
+                ・発送完了のお知らせメールも、<b>出荷した日の朝</b>に届きます。
+              </div>
               <div class="update-history-item">
                 <div class="update-history-date">2026/7/28</div>
                 <b>電話番号を「任意」にしました。お客様から伺えていない場合は、空欄のままお申し込みいただけます。</b><br>
@@ -388,14 +399,14 @@
           <p style="text-align:center;color:#666;font-size:14px;">操作を選択してください</p>
           <div class="home-buttons">
             <div class="home-btn" onclick="showFormView()">申し込みフォーム</div>
-            <div class="home-btn" onclick="showOrdersView()">申し込み確認</div>
+            <div class="home-btn" onclick="showOrdersView()">申し込み確認・修正・取消</div>
           </div>
         </div>
 
         <!-- 申し込み確認画面 -->
         <div id="orders-view" style="display:none;">
           <button class="back-btn" onclick="showHomeView()">← ホームに戻る</button>
-          <h3>申し込み確認</h3>
+          <h3>申し込み確認・修正・取消</h3>
           <div class="summary-cards">
             <div class="summary-card"><div class="label">今日</div><div class="value" id="cnt-today">-</div></div>
             <div class="summary-card"><div class="label">今週</div><div class="value" id="cnt-week">-</div></div>
@@ -443,6 +454,10 @@
         </div>
         <button class="back-btn" onclick="showHomeView()" style="margin-bottom:0;">← ホームに戻る</button>
         <div id="form-input">
+          <div id="same-orderer-banner" style="display:none;background:#e3f2fd;border-left:4px solid #1565c0;padding:10px 14px;margin:10px 0;font-size:14px;">
+            前のご注文と同じ購入者の情報が入力されています。別の購入者の場合は「消去」を押してください。
+            <button type="button" class="btn btn-secondary" style="margin-left:8px;padding:4px 12px;" onclick="clearSameOrderer()">消去</button>
+          </div>
           <form id="entryForm" onsubmit="return false;">
             <div class="form-section" id="orderer-section">
               <h3>購入者情報・ご注文品情報</h3>
@@ -460,6 +475,7 @@
           </form>
         </div>
         <div id="form-confirm" style="display:none;">
+          <p id="confirm-check-note" style="color:#c00;font-weight:bold;text-align:center;margin:0 0 12px;">お名前の漢字（﨑・髙など）・住所・電話番号に誤りがないか、ご確認ください</p>
           <div class="printable-area"><h2 style="text-align:center; margin-bottom:20px;">ご注文内容の確認</h2><div id="confirm-display"></div></div>
           <div class="btn-container">
             <button type="button" class="btn btn-secondary" onclick="showInput()">修正する</button>
@@ -470,9 +486,15 @@
           <h2>お申し込みが完了しました。</h2>
           <p>ご登録いただいたメールアドレス宛に、ご注文内容の確認メールをお送りしました。</p>
           <p>「お客様控えを印刷する」ボタンから、このお申し込み内容を印刷・保存できます。</p>
+          <div id="complete-fix-note" style="border-left:4px solid #c62828;background:#fff5f5;padding:10px 14px;margin:14px 0;text-align:left;">
+            <b>内容に誤りがあった場合</b><br>
+            発送前のご注文は「申し込み確認・修正・取消」から修正可能です。取消申請の前に、修正可能です。
+            <div style="margin-top:8px;"><button type="button" class="btn btn-secondary" onclick="openLastOrder()">この注文を確認・修正する</button></div>
+          </div>
           <div class="btn-container">
             <button type="button" class="btn btn-primary" onclick="printReceipt()">お客様控えを印刷する</button>
-            <button type="button" class="btn btn-primary" onclick="continueOrdering()" style="background:#17a2b8;">続けて申し込む</button>
+            <button type="button" class="btn btn-primary" onclick="continueSameOrderer()" style="background:#17a2b8;">同じ購入者で続けて申し込む</button>
+            <button type="button" class="btn btn-primary" onclick="continueOrdering()" style="background:#17a2b8;">別の購入者で申し込む</button>
             <button type="button" class="btn btn-secondary" onclick="showHomeView()">TOPに戻る</button>
           </div>
         </div>
@@ -1130,11 +1152,39 @@
     document.getElementById('form-view').style.display = 'none';
     document.getElementById('orders-view').style.display = 'block';
     document.body.classList.add('orders-wide');
-    loadOrders();
+    return loadOrders();
+  }
+
+  // 同じ購入者で続けて申し込むときに引き継ぐ欄（2026-12-07・店舗の要望）。
+  // 商品・お届け先・のし・希望配達日は贈り先ごとに変わるので引き継がない。
+  const SAME_ORDERER_FIELDS = ['staffId', 'orderer_name', 'orderer_furigana', 'orderer_zip1', 'orderer_zip2',
+    'orderer_pref', 'orderer_city', 'orderer_address', 'orderer_tel1', 'orderer_tel2', 'orderer_tel3', 'orderer_email'];
+  function continueSameOrderer() {
+    const keep = {};
+    SAME_ORDERER_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) keep[id] = el.value; });
+    continueOrdering();
+    SAME_ORDERER_FIELDS.forEach(id => { const el = document.getElementById(id); if (el && keep[id] != null) el.value = keep[id]; });
+    document.getElementById('same-orderer-banner').style.display = 'block';
+  }
+  function clearSameOrderer() {
+    SAME_ORDERER_FIELDS.forEach(id => { if (id === 'staffId') return; const el = document.getElementById(id); if (el) el.value = ''; });
+    document.getElementById('same-orderer-banner').style.display = 'none';
+    const n = document.getElementById('orderer_name'); if (n) n.focus();
+  }
+  // 完了画面から、いま送った注文の詳細（編集・取消申請）を開く
+  function openLastOrder() {
+    const no = window._lastOrderNo || '';
+    showOrdersView().then(() => {
+      const cache = window._orderCache || {};
+      const idx = Object.keys(cache).find(k => cache[k].orderNo === no);
+      if (idx != null) showOrderDetail(Number(idx));
+    });
   }
 
   function continueOrdering() {
+    document.getElementById('same-orderer-banner').style.display = 'none';
     document.getElementById('entryForm').reset();
+    const dd = document.getElementById('deliveryDate'); if (dd) dd.style.display = 'none';
     const ps = document.getElementById('productName');
     if (ps && ps.tomselect) ps.tomselect.clear();
     document.getElementById('shipToDifferentAddress').checked = false;
@@ -1157,7 +1207,7 @@
     document.getElementById('orders-empty').style.display = 'none';
     document.getElementById('orders-table').style.display = 'none';
 
-    gasPost({
+    return gasPost({
       action: 'getOrders',
       params: { storeId: currentStoreId, isAdmin: currentIsAdmin, filterStore: filterStore }
     }).then(result => {
@@ -1218,7 +1268,7 @@
           '<td>' + (_isReallyShipped(o) ? escapeHtml(o.carrier || '') : '') + '</td>' +
           '<td style="white-space:nowrap;">' + (_isReallyShipped(o) ? escapeHtml(o.trackingNo || '') : '') + '</td>' +
           (currentIsAdmin ? '<td>' + escapeHtml(o.store || '') + '</td>' : '') +
-          '<td><button class="detail-btn" onclick="showOrderDetail(' + i + ')">詳細</button></td>';
+          '<td><button class="detail-btn" onclick="showOrderDetail(' + i + ')">確認・修正</button></td>';
         tbody.appendChild(tr);
       });
       document.getElementById('orders-table').style.display = 'table';
@@ -2368,7 +2418,7 @@
 
   // === バージョン更新検知（開きっぱなしの古いタブが古いJSを実行し続ける問題への対策） ===
   // head の <meta name="app-build"> と必ず同じ値にする。デプロイのたびに両方更新すること。
-  const APP_BUILD = '20261207a';
+  const APP_BUILD = '20261207b';
   // WEBEDI計上/問屋報告の操作（ボタン・計上待ちの件数・一括計上・詳細の表示）を出すか。
   // 2026夏は全メーカーで使われなかったため、2026冬から出さない（saito 2026-10-20）。
   // メーカー様向けご案内（冬版）からも外した。戻すときは true にする（サーバー側の記録はそのまま）
@@ -4260,7 +4310,14 @@
   function checkRequiredFields() {
     const e = ["staffId","productName","quantity","orderer_name","orderer_furigana","orderer_zip1","orderer_zip2","orderer_pref","orderer_city","orderer_address"];
     if (document.getElementById("shipToDifferentAddress").checked) e.push("recipient_name","recipient_furigana","recipient_zip1","recipient_zip2","recipient_pref","recipient_city","recipient_address");
-    if ("specify" === document.querySelector('input[name="deliveryPref"]:checked').value) e.push("deliveryDate");
+    // 希望配達日は「指定しない」も毎回選んでもらう（初期値のまま送られ、後から日付を足す修正が続いたため・2026-12-07）
+    const _dp = document.querySelector('input[name="deliveryPref"]:checked');
+    if (!_dp) {
+      alert("希望配達日の「指定しない」「指定する」のどちらかを選択してください。");
+      const r0 = document.querySelector('input[name="deliveryPref"]'); if (r0) r0.focus();
+      return false;
+    }
+    if ("specify" === _dp.value) e.push("deliveryDate");
     for (const t of e) {
       const el = document.getElementById(t);
       if (!el || !el.value || "" === el.value.trim()) {
@@ -4270,6 +4327,13 @@
         if (el) el.focus();
         return false;
       }
+    }
+    // のしは「なし」も毎回選んでもらう（初期値のまま送られ、後からのしを付ける修正が続いたため・2026-12-07）
+    const _ns = document.getElementById("noshiType");
+    if (_ns && !_ns.disabled && !_ns.value) {
+      alert("のしの種類を選択してください。不要な場合は「なし」を選択してください。");
+      _ns.focus();
+      return false;
     }
     return checkTelComplete();
   }
@@ -4289,6 +4353,19 @@
         const el = document.getElementById(g[0] + "_tel" + (idx + 1));
         if (el) el.focus();
         return false;
+      }
+      // 桁数の確認（2026-12-07）。変更通知で「090-957542288-0460」のような桁の重なりが続いたため。
+      // 携帯・IP電話（050/070/080/090）は11桁、それ以外は10桁。フリーダイヤル等（0120/0570/0800）は見ない。
+      if (filled === 3) {
+        const all = vals.join("");
+        const special = /^(0120|0570|0800)/.test(all);
+        const want = /^0[5789]0/.test(all) ? 11 : 10;
+        if (!/^0\d+$/.test(all) || (!special && (all.length !== want || vals[2].length !== 4 || (want === 11 && (vals[0].length !== 3 || vals[1].length !== 4))))) {
+          alert(`「${g[1]}」の桁数が正しくありません（${vals.join("-")}）。\n固定電話は10桁、携帯電話は11桁です。ご確認ください。`);
+          const el = document.getElementById(g[0] + "_tel1");
+          if (el) el.focus();
+          return false;
+        }
       }
     }
     return true;
@@ -4318,7 +4395,7 @@
     const n = document.getElementById("product-image").src;
     // のし「その他」は表書きの自由記入内容を noshiType 本体に畳み込む（送信列を増やさない＝列ずれ防止）。
     const _noshiSel = getValue("noshiType");
-    const _noshiType = (_noshiSel === "その他") ? (getValue("noshiTypeOther").trim() || "その他") : _noshiSel;
+    const _noshiType = (_noshiSel === "その他") ? (getValue("noshiTypeOther").trim() || "その他") : (_noshiSel === "なし" ? "" : _noshiSel);
     const r = { staffId: getValue("staffId"), productName: getValue("productName"), quantity: getValue("quantity"), productImage: (n.startsWith("http") || n.startsWith("data:image")) ? n : "", deliveryDate: "specify" === document.querySelector('input[name="deliveryPref"]:checked').value ? getValue("deliveryDate") : "", noshiType: _noshiType, noshiName: _noshiType ? getValue("noshiName") : "", store: currentStoreName, storeId: currentStoreId };
     // 二重注文防止の冪等キー。確認画面に進むたびに新規発番し、「この内容で送信する」の再送
     // （送信失敗表示後の手動再送・通信瞬断の自動リトライ）では同キーを使い回す→サーバーが重複を弾く。
@@ -4395,7 +4472,7 @@
     e.appendChild(createZipRow("orderer", "購入者郵便番号"));
     e.appendChild(createPrefRow("orderer_pref", "購入者都道府県"));
     e.appendChild(createFormRow("orderer_city", "購入者市区町村", "text", !0));
-    e.appendChild(createFormRow("orderer_address", "購入者番地・建物名", "text", !0));
+    e.appendChild(withAddressNote(createFormRow("orderer_address", "購入者番地・建物名", "text", !0)));
     e.appendChild(createTelRow("orderer", "購入者電話番号", !1));
     e.appendChild(createFormRow("orderer_email", "購入者メールアドレス", "email", !1, "test@example.com"));
     // のし項目は常時表示（ご注文者セクション末尾）
@@ -4408,7 +4485,7 @@
     t.appendChild(createZipRow("recipient", "お届け先郵便番号"));
     t.appendChild(createPrefRow("recipient_pref", "お届け先都道府県"));
     t.appendChild(createFormRow("recipient_city", "お届け先市区町村", "text", !0));
-    t.appendChild(createFormRow("recipient_address", "お届け先番地・建物名", "text", !0));
+    t.appendChild(withAddressNote(createFormRow("recipient_address", "お届け先番地・建物名", "text", !0)));
     t.appendChild(createTelRow("recipient", "お届け先電話番号", !1));
   }
 
@@ -4424,7 +4501,7 @@
 
   function generateConfirmPersonHtml(e) {
     return `
-      <p><span>お名前:</span> <span>${e.name} (${e.furigana})</span></p>
+      <p><span>お名前:</span> <span><b style="font-size:1.25em;">${e.name}</b> (${e.furigana})</span></p>
       <p><span>ご住所:</span> <span>〒${e.zipcode} ${e.pref}${e.city}${e.address}</span></p>
       <p><span>電話番号:</span> <span>${e.tel || "(未入力)"}</span></p>
       ${e.email ? `<p><span>メールアドレス:</span> <span>${e.email}</span></p>` : ""}
@@ -4449,6 +4526,7 @@
       .then(result => {
         _clearProgress();
         if (result && "success" === result.status) {
+          window._lastOrderNo = result.orderNo || '';
           showComplete();
         } else {
           alert("送信に失敗しました。時間をおいて再度お試しください。\nエラー: " + (result ? (result.message || result.error || 'Unknown error') : "Unknown error"));
@@ -4514,6 +4592,25 @@
     return c;
   }
 
+  // 番地の欄の下に注意を出す（2026-12-07）。変更通知で建物名・部屋番号の追記、
+  // 町名・字（免・郷・丁目など）の欄の取り違え、「106.7」の区切りの修正が続いたため。
+  function withAddressNote(row) {
+    const inp = row.querySelector("input");
+    const note = document.createElement("div");
+    note.style.cssText = "font-size:12px;color:#c00;margin-top:4px;";
+    note.textContent = "建物名・部屋番号がある場合は、番地に続けて必ず入力してください";
+    const warn = document.createElement("div");
+    warn.style.cssText = "font-size:12px;color:#c00;margin-top:2px;display:none;";
+    warn.textContent = "番地の前に町名・字（免・郷・丁目など）がある場合は、市区町村の欄に入力してください";
+    inp.addEventListener("blur", function() {
+      const v = inp.value.replace(/(\d)\s*[.．。]\s*(?=\d)/g, "$1-");
+      if (v !== inp.value) inp.value = v;
+      warn.style.display = (v.trim() && !/^[0-9０-９]/.test(v.trim())) ? "block" : "none";
+    });
+    row.append(note, warn);
+    return row;
+  }
+
   function createZipRow(e, t) {
     const o = document.createElement("div");
     o.className = "form-row";
@@ -4572,6 +4669,15 @@
     const d = document.createElement("input"); d.type = "tel"; d.id = e + "_tel2"; d.required = !!req;
     const a = document.createElement("span"); a.className = "input-separator"; a.textContent = "-";
     const i = document.createElement("input"); i.type = "tel"; i.id = e + "_tel3"; i.required = !!req;
+    // 桁数の上限（市外局番は最大5桁・残りは4桁）。全角数字は半角に、数字以外は消す（2026-12-07）
+    [[c, 5], [d, 4], [i, 4]].forEach(function(p) {
+      p[0].maxLength = p[1];
+      p[0].inputMode = "numeric";
+      p[0].addEventListener("input", function() {
+        const v = p[0].value.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).replace(/\D/g, "").slice(0, p[1]);
+        if (v !== p[0].value) p[0].value = v;
+      });
+    });
     r.append(c, l, d, a, i);
     o.append(n, r);
     return o;
@@ -4582,9 +4688,10 @@
     e.className = "form-row";
     const t = document.createElement("label");
     t.textContent = "希望配達日";
+    t.innerHTML += ' <span class="required-tag">必須</span>';
     const o = document.createElement("div");
     o.className = "radio-group";
-    o.innerHTML = '<label><input type="radio" name="deliveryPref" value="none" checked onchange="toggleDeliveryDate(this)"> 指定しない</label><label><input type="radio" name="deliveryPref" value="specify" onchange="toggleDeliveryDate(this)"> 指定する</label>';
+    o.innerHTML = '<label><input type="radio" name="deliveryPref" value="none" onchange="toggleDeliveryDate(this)"> 指定しない</label><label><input type="radio" name="deliveryPref" value="specify" onchange="toggleDeliveryDate(this)"> 指定する</label>';
     const n = document.createElement("input");
     n.type = "date"; n.id = "deliveryDate"; n.style.display = "none";
     // メーカー休業でお届けできない日を選んだら消して知らせる（サーバーの processForm でも弾く）
@@ -4606,8 +4713,11 @@
   function createNoshiRow() {
     const e = document.createElement("div");
     e.id = 'noshi-section';
-    const t = ["なし","無地","御祝","内祝","御礼","御中元","御歳暮","その他"];
-    const o = createSelect("noshiType", "のしの種類", t, !1);
+    const t = ["選択してください","なし","無地","御祝","内祝","御礼","御中元","御歳暮","その他"];
+    const o = createSelect("noshiType", "のしの種類", t, !0);
+    // 「なし」も明示的に選んでもらうため、値を空でなく "なし" にする（送信時に空へ戻す）
+    const _none = Array.from(o.querySelectorAll("option")).find(x => x.textContent === "なし");
+    if (_none) _none.value = "なし";
     // 「その他」選択時のみ表示する表書きの自由記入欄。
     // 送信時は showConfirmation() でこの値を noshiType に畳み込むため、送信列は増えない（列ずれ防止）。
     const other = createFormRow("noshiTypeOther", "のしの表書き（その他の内容）", "text", !1, "例）祝御成人");
