@@ -532,7 +532,8 @@
               ・「発送処理」画面で<b>「○個を1つの荷物で発送」</b>または<b>「複数の荷物に分けて発送」</b>を選択してください。選択がない場合、発送済みへの更新は行われません。<br>
               ・1つの荷物の場合は追跡番号を1件、複数の荷物の場合は荷物の数と同じ件数の追跡番号を登録してください。<br>
               ・一覧の数量欄は、2以上のご注文を<span class="qty-multi">赤字</span>で表示しています。発注メールの件名の先頭にも【数量○】と表示されます。<br>
-              ・CSVアップロードで一括発送する場合も、確認画面で数量2以上のご注文について同じ選択が必要です。
+              ・CSVアップロードで一括発送する場合も、確認画面で数量2以上のご注文について同じ選択が必要です。<br>
+              ・未発送の「CSVダウンロード」で数量2以上のご注文が含まれる場合は、ダウンロードのあとに該当のご注文を一覧で表示します。CSVの中身は変わりません。
             </div>
             <details class="update-history">
               <summary>これまでの更新履歴</summary>
@@ -934,6 +935,16 @@
         </div>
 
         <!-- 未発送CSV: 伝票準備済みの注文を含めるか聞く（2026-10-26 伊藤ハム様のご要望） -->
+        <div id="csv-qty-modal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('active')">
+          <div class="modal-content" style="max-width:520px;">
+            <h3>数量2以上のご注文が含まれています</h3>
+            <div id="csv-qty-body" style="font-size:14px;line-height:1.7;"></div>
+            <div style="margin-top:20px;text-align:right;">
+              <button class="modal-btn" style="margin-left:0;" onclick="document.getElementById('csv-qty-modal').classList.remove('active')">確認しました</button>
+            </div>
+          </div>
+        </div>
+
         <div id="csv-draft-modal" class="modal-overlay" onclick="if(event.target===this)closeCsvDraftModal()">
           <div class="modal-content" style="max-width:480px;">
             <h3>伝票準備済みの注文が含まれています</h3>
@@ -3855,6 +3866,22 @@
     a.download = '未発送注文_' + new Date().toISOString().slice(0,10) + (armor ? '_Excel用' : '') + '.csv';
     a.click();
     URL.revokeObjectURL(url);
+    _showCsvQtyNotice(orders);
+  }
+
+  // 出荷前の確認（2026-12-14）：ダウンロードしたCSVに数量2以上の注文があれば一覧で知らせる。
+  // CSVの中身・列は変えない（発送システムに取り込んでいるメーカー様がいるため）。出力は止めない。
+  function _showCsvQtyNotice(orders) {
+    const multi = (orders || []).filter(function(o) { return _qtyNum(o) >= 2; });
+    if (multi.length === 0) return;
+    document.getElementById('csv-qty-body').innerHTML =
+      'ダウンロードしたCSVのうち、次の <b>' + multi.length + '件</b> は数量2以上のご注文です。<b>数量分の商品</b>の発送をお願いいたします。' +
+      '<ul style="margin:10px 0 0;padding-left:20px;">' +
+      multi.map(function(o) {
+        return '<li>' + escapeHtml(o.orderNo || '') + ' ' + escapeHtml(o.productName || '') + ' × ' + qtyCell(o.quantity) +
+          ' / ' + escapeHtml(o.recipientName || '') + ' 様</li>';
+      }).join('') + '</ul>';
+    document.getElementById('csv-qty-modal').classList.add('active');
   }
 
   // === 発送済CSVダウンロード(エレナアカウント/管理者専用) ===
