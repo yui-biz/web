@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>エレナ カタログギフト お申し込みフォーム</title>
-    <meta name="app-build" content="20261207d"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
+    <meta name="app-build" content="20261214a"><!-- デプロイのたびに更新。JS側 APP_BUILD と一致させること -->
 <style>
   /* 基本スタイル */
   body { font-family: sans-serif; background-color: #f5f5f5; margin: 0; padding: 0; }
@@ -217,6 +217,11 @@
       .detail-hero-order-no { font-family: monospace; background: #1565c0; color: #fff; padding: 2px 8px; border-radius: 3px; font-size: 11px; }
       .detail-hero-product { font-size: 16px; font-weight: bold; margin: 8px 0 4px; line-height: 1.3; }
       .detail-hero-qty { color: #c45200; font-size: 18px; font-weight: bold; }
+      /* 数量2以上の注文（2026-12-14 26-W-0518 の数量見落としから） */
+      .qty-multi { color: #c62828; font-weight: bold; white-space: nowrap; }
+      .qty-pack { border: 1px solid #c62828; border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; font-size: 13px; background: #fff; }
+      .qty-pack-head { font-weight: bold; color: #c62828; margin-bottom: 6px; }
+      .qty-pack label { display: block; padding: 4px 0; cursor: pointer; }
       .detail-section { margin-bottom: 14px; }
       .detail-section h4 { margin: 0 0 6px; padding: 6px 0; border-bottom: 1px solid #ddd; color: #1565c0; font-size: 13px; }
       .detail-section dl { margin: 0; }
@@ -518,19 +523,28 @@
               ・お届け先・ご依頼主はすべて架空の情報です
             </div>
           </div>
-          <div id="update-notice-maker" class="update-notice" data-upd-key="erena_upd_maker_20261120">
-            <button class="update-notice-close" onclick="closeUpdateNotice('update-notice-maker','erena_upd_maker_20261120')" title="閉じる">×</button>
-            <div class="update-notice-title">🆕 アップデート情報（2026/11/20）</div>
+          <div id="update-notice-maker" class="update-notice" data-upd-key="erena_upd_maker_20261214">
+            <button class="update-notice-close" onclick="closeUpdateNotice('update-notice-maker','erena_upd_maker_20261214')" title="閉じる">×</button>
+            <div class="update-notice-title">🆕 アップデート情報（2026/12/14）</div>
             <div class="update-notice-body">
+              <b>数量2以上のご注文は、発送処理のときに発送方法の選択が必要になりました。</b><br>
+              ・数量2以上のご注文で、数量分の商品が届かない事例が発生したため、確認の手順を追加しました。<br>
+              ・「発送処理」画面で<b>「○個を1つの荷物で発送」</b>または<b>「複数の荷物に分けて発送」</b>を選択してください。選択がない場合、発送済みへの更新は行われません。<br>
+              ・1つの荷物の場合は追跡番号を1件、複数の荷物の場合は荷物の数と同じ件数の追跡番号を登録してください。<br>
+              ・一覧の数量欄は、2以上のご注文を<span class="qty-multi">赤字</span>で表示しています。発注メールの件名の先頭にも【数量○】と表示されます。<br>
+              ・CSVアップロードで一括発送する場合も、確認画面で数量2以上のご注文について同じ選択が必要です。
+            </div>
+            <details class="update-history">
+              <summary>これまでの更新履歴</summary>
+              <div class="update-history-item">
+                <div class="update-history-date">2026/11/20</div>
               <b>出荷予定日を前もって入れておけるようになりました。</b><br>
               ・「発送処理」画面に<b>「出荷予定日」</b>の欄を追加しました。入れておくと、<b>「発送済みにする」を押した日ではなく、出荷予定日が発送日</b>として記録されます。<br>
               ・出荷当日にポータルを開けない場合は、前日までに運送会社・追跡番号・出荷予定日を入れて<b>「保存だけする」</b>、または<b>そのまま「発送済みにする」</b>を押してください。<br>
               ・出荷予定日は空欄でもかまいません。空欄のときは<b>これまでどおり、押した日時が発送日時</b>になります。<br>
               ・出荷予定日が明日以降のときは、<b>申込店舗への発送完了のお知らせは出荷予定日の朝に</b>お送りします（出荷前に「発送完了」が届かないように）。御社への控えのメールはその場で届きます。<br>
               ・<b>CSVアップロードでも取り込めます。</b>未発送の「CSVダウンロード」の一番右に「出荷予定日」列を追加しました（例: 2026/11/20）。運送会社・追跡番号と一緒に入れてアップロードしてください。
-            </div>
-            <details class="update-history">
-              <summary>これまでの更新履歴</summary>
+              </div>
               <div class="update-history-item">
                 <div class="update-history-date">2026/8/4</div>
               <b>CSVを「Excelで開く用」でも保存できるようになりました。番地が日付に化けるのを防げます。</b><br>
@@ -781,6 +795,7 @@
           <div style="background:#fff;border-radius:8px;padding:24px;width:min(480px,90vw);max-height:90vh;overflow-y:auto;">
             <h3 id="ship-modal-title" style="margin:0 0 8px;">発送処理</h3>
             <p id="ship-modal-product" style="color:#555;font-size:13px;margin:0 0 12px;"></p>
+            <div id="ship-qty-pack"></div>
             <p style="color:#555;font-size:12px;margin:0 0 14px;line-height:1.5;background:#f5f5f5;padding:8px 10px;border-radius:4px;border-left:3px solid #1565c0;">数量が複数で<b>伝票が2つ以上に分かれる場合</b>は、下の「追跡番号をもう1件追加」で複数登録できます。</p>
             <div id="ship-tracking-list">
               <!-- ship-tracking-row 動的追加 -->
@@ -2418,7 +2433,7 @@
 
   // === バージョン更新検知（開きっぱなしの古いタブが古いJSを実行し続ける問題への対策） ===
   // head の <meta name="app-build"> と必ず同じ値にする。デプロイのたびに両方更新すること。
-  const APP_BUILD = '20261207d';
+  const APP_BUILD = '20261214a';
   // WEBEDI計上/問屋報告の操作（ボタン・計上待ちの件数・一括計上・詳細の表示）を出すか。
   // 2026夏は全メーカーで使われなかったため、2026冬から出さない（saito 2026-10-20）。
   // メーカー様向けご案内（冬版）からも外した。戻すときは true にする（サーバー側の記録はそのまま）
@@ -2726,7 +2741,7 @@
             '<td>' + escapeHtml(o.productName || '') +
               // 管理者は全メーカーの注文が混ざるため添える（発送済タブと同じ扱い）
               (currentIsAdmin && o.makerName ? '<br><small style="color:#1565c0;">' + escapeHtml(o.makerName) + '</small>' : '') + '</td>' +
-            '<td>' + (o.quantity || '') + '</td>' +
+            '<td>' + qtyCell(o.quantity) + '</td>' +
             '<td>' + escapeHtml(o.recipientName || '') + '<br><small style="color:#888;">' + escapeHtml(o.recipientPref || '') + escapeHtml(o.recipientCity || '') + '</small></td>' +
             '<td>' + escapeHtml(o.store || '') + '</td>' +
             '<td>' + (o.deliveryDate || '指定なし') + '</td>' +
@@ -2764,7 +2779,7 @@
           tr.innerHTML =
             '<td>' + (o.isTest ? '<span class="test-badge">TEST</span>' : '') + _fmtTime(o.timestamp) + '</td>' +
             '<td>' + escapeHtml(o.productName || '') + '</td>' +
-            '<td>' + (o.quantity || '') + '</td>' +
+            '<td>' + qtyCell(o.quantity) + '</td>' +
             '<td>' + escapeHtml(o.recipientName || '') + '<br><small style="color:#888;">' + escapeHtml(o.recipientPref || '') + escapeHtml(o.recipientCity || '') + '</small></td>' +
             '<td>' + escapeHtml(o.store || '') + '</td>' +
             '<td>' + (o.deliveryDate || '指定なし') + '</td>' +
@@ -2849,7 +2864,7 @@
           // 列を足すと表が横に伸びるので商品名の下に置く（2026-08-12 エレナ様のご指摘）
           (currentIsAdmin && o.makerName ? '<br><small style="color:#1565c0;">' + escapeHtml(o.makerName) + '</small>' : '') +
           (o.orderNo ? '<br><small style="color:#888;">' + escapeHtml(o.orderNo) + '</small>' : '') + '</td>' +
-        '<td>' + (o.quantity || '') + '</td>' +
+        '<td>' + qtyCell(o.quantity) + '</td>' +
         '<td>' + escapeHtml(o.recipientName || '') + '<br><small style="color:#888;">' + escapeHtml(o.recipientPref || '') + escapeHtml(o.recipientCity || '') + '</small></td>' +
         '<td>' + escapeHtml(o.store || '') + '</td>' +
         '<td>' + carrierHtml + '</td>' +
@@ -2921,6 +2936,59 @@
     document.getElementById('webedi-from').value = '';
     document.getElementById('webedi-to').value = '';
     applyShippedFilter();
+  }
+
+  // === 数量2以上の注文の発送方法 ===
+  // 🚨 2026-12-14 26-W-0518：数量2の注文で、メーカー様が数量を見落として1個だけ出荷した。
+  //    数量は一覧・詳細・発注メールに出ていたが、ほぼ全件が1なので「2」が目に入らなかった。
+  //    ⭐ 数量2以上は「1つの荷物／複数の荷物」を選ばないと発送処理できないようにした。
+  //    注文は1件のまま（行を分けるとまとめて発送したときにWEBEDIで送料を重複計上するおそれがある）。
+  //    サーバーは選択の有無を見ない（古い画面を開いたままの方の送信も止めないため）。
+  function _qtyNum(o) { return parseInt(o && o.quantity, 10) || 1; }
+  function qtyCell(q) {
+    const n = parseInt(q, 10) || 0;
+    if (n >= 2) return '<span class="qty-multi">' + n + '個</span>';
+    return String(q || '');
+  }
+  function _qtyPackHtml(o, name) {
+    const q = _qtyNum(o);
+    if (q < 2) return '';
+    return '<div class="qty-pack" data-qty="' + q + '">' +
+      '<div class="qty-pack-head">数量' + q + 'のご注文です。発送方法を選択してください</div>' +
+      '<label><input type="radio" name="' + name + '" value="together" onchange="_onQtyPackChange(this)"> ' + q + '個を1つの荷物で発送（追跡番号1件）</label>' +
+      '<label><input type="radio" name="' + name + '" value="separate" onchange="_onQtyPackChange(this)"> 複数の荷物に分けて発送（追跡番号2件以上）</label>' +
+    '</div>';
+  }
+  // 発送方法の欄と、それに対応する追跡番号の入力欄を返す（単発モーダル／一括のカード）
+  function _qtyPackScope(el) {
+    const card = el.closest('.bulk-ship-card');
+    if (card) return { pack: card.querySelector('.qty-pack'), list: card.querySelector('.bulk-tracking-list') };
+    return { pack: document.querySelector('#ship-qty-pack .qty-pack'), list: document.getElementById('ship-tracking-list') };
+  }
+  function _onQtyPackChange(radio) {
+    const sc = _qtyPackScope(radio);
+    if (!sc.pack || !sc.list) return;
+    const q = parseInt(sc.pack.dataset.qty, 10) || 1;
+    if (radio.value === 'separate') {
+      // 数量分の入力欄を用意する（分け方が違う場合は削除できる）
+      while (sc.list.querySelectorAll('.ship-tracking-row').length < q) addShipTrackingRow(sc.list);
+    }
+  }
+  // 入力済みの伝票が2件以上なら「複数の荷物」を選んだ状態にしておく（保存済みの伝票・CSVの取り込み）
+  function _presetQtyPack(packEl, itemCount) {
+    if (!packEl || !(itemCount >= 2)) return;
+    const r = packEl.querySelector('input[value="separate"]');
+    if (r) r.checked = true;
+  }
+  // 発送方法と追跡番号の件数が合っているか。問題があれば文言を返す
+  function _qtyPackProblem(o, packEl, inputs) {
+    const q = _qtyNum(o);
+    if (q < 2 || !packEl) return '';
+    const sel = packEl.querySelector('input[type="radio"]:checked');
+    if (!sel) return '数量' + q + 'のご注文です。発送方法（1つの荷物／複数の荷物）を選択してください';
+    if (sel.value === 'together' && inputs.length !== 1) return '「1つの荷物で発送」の場合、追跡番号は1件で登録してください（現在' + inputs.length + '件）';
+    if (sel.value === 'separate' && inputs.length < 2) return '「複数の荷物に分けて発送」の場合、追跡番号を2件以上登録してください';
+    return '';
   }
 
   // === 発送処理モーダル ===
@@ -3071,6 +3139,9 @@
     // 下書き(未発送のまま保存された運送会社・追跡番号)があればプリフィル
     const draft = _parseExistingTrackings(o.draftCarrier, o.draftTrackingNo);
     _resetShipTrackingRows(draft.length > 0 ? draft : 1);
+    const packWrap = document.getElementById('ship-qty-pack');
+    packWrap.innerHTML = _qtyPackHtml(o, 'ship-qty-pack-single');
+    _presetQtyPack(packWrap.querySelector('.qty-pack'), draft.length);
     _setDraftUiVisible(true);
     document.getElementById('ship-date-input').value = o.draftShipDate || '';
     document.getElementById('ship-modal-msg').style.display = 'none';
@@ -3170,6 +3241,7 @@
     document.getElementById('ship-modal-product').textContent =
       o.productName + ' ×' + o.quantity + ' / ' + o.recipientName + ' 様 / 既存: ' + (o.trackingNo || '(なし)');
     _resetShipTrackingRows(1);
+    document.getElementById('ship-qty-pack').innerHTML = '';
     _setDraftUiVisible(false);
     document.getElementById('ship-modal-msg').style.display = 'none';
     var btn = document.getElementById('ship-submit-btn');
@@ -3190,6 +3262,7 @@
       o.productName + ' ×' + o.quantity + ' / ' + o.recipientName + ' 様';
     const existing = _parseExistingTrackings(o.carrier, o.trackingNo);
     _resetShipTrackingRows(existing);
+    document.getElementById('ship-qty-pack').innerHTML = '';
     _setDraftUiVisible(false);
     document.getElementById('ship-modal-msg').style.display = 'none';
     var btn = document.getElementById('ship-submit-btn');
@@ -3378,13 +3451,14 @@
       card.style.cssText = 'border:1px solid #ddd;border-radius:6px;padding:14px 16px;margin-bottom:12px;background:#fafafa;';
       card.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;">' +
-          '<div style="font-weight:bold;color:#1a1a1a;">' + escapeHtml(o.productName || '') + ' × ' + (o.quantity || '') + '</div>' +
+          '<div style="font-weight:bold;color:#1a1a1a;">' + escapeHtml(o.productName || '') + ' × ' + qtyCell(o.quantity) + '</div>' +
           '<div style="font-size:12px;color:#999;white-space:nowrap;">' + (n + 1) + ' / ' + entries.length + '</div>' +
         '</div>' +
         '<div style="font-size:12px;color:#666;margin-bottom:10px;">' +
           'お届け先: ' + escapeHtml(o.recipientName || '') + ' 様 / ' + escapeHtml(o.store || '') + ' / 配達日: ' + (o.deliveryDate || '指定なし') +
           (e.badge ? ' / <span style="color:#2e7d32;font-weight:bold;">' + escapeHtml(e.badge) + '</span>' : '') +
         '</div>' +
+        _qtyPackHtml(o, 'bulk-qty-pack-' + n) +
         '<div class="bulk-tracking-list"></div>' +
         '<button type="button" onclick="addShipTrackingRow(this.previousElementSibling)" style="padding:5px 10px;background:#fff;color:#1565c0;border:1px dashed #1565c0;border-radius:4px;cursor:pointer;font-size:12px;">+ 追跡番号をもう1件追加</button>' +
         '<div style="margin-top:10px;font-size:12px;">' +
@@ -3394,6 +3468,7 @@
       list.appendChild(card);
       card.querySelector('.bulk-ship-date').value = e.shipDate || '';
       _resetShipTrackingRows((e.items && e.items.length > 0) ? e.items : 1, card.querySelector('.bulk-tracking-list'));
+      _presetQtyPack(card.querySelector('.qty-pack'), (e.items || []).length);
     });
 
     document.getElementById('bulk-ship-title').textContent = opts.title || '発送処理(選択分)';
@@ -3486,6 +3561,13 @@
         card.style.borderColor = '#c62828';
         return;
       }
+      const packProblem = _qtyPackProblem(o, card.querySelector('.qty-pack'), inputs);
+      if (packProblem) {
+        _showBulkMsg('「' + label + '」' + packProblem, 'error');
+        card.scrollIntoView({ block: 'center' });
+        card.style.borderColor = '#c62828';
+        return;
+      }
       card.style.borderColor = '#ddd';
       const dateEl = card.querySelector('.bulk-ship-date');
       items.push({
@@ -3534,6 +3616,8 @@
     if (invalid) { _showShipMsg('運送会社と追跡番号の両方を入力してください', 'error'); return; }
     const badTracking = inputs.map(function(p) { return trackingProblem(p.trackingNo); }).find(Boolean);
     if (badTracking) { _showShipMsg(badTracking, 'error'); return; }
+    const packProblem = _qtyPackProblem(o, document.querySelector('#ship-qty-pack .qty-pack'), inputs);
+    if (packProblem) { _showShipMsg(packProblem, 'error'); return; }
 
     // 1セット目で発送処理、2セット目以降がある場合は【まとめて置換】する。
     // 🚨 以前は残りを addTracking で1件ずつ【追記】していた。追記は再送すると伝票が重複する＝
