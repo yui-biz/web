@@ -25,8 +25,12 @@ const ALLOWED_ACTIONS = new Set(['guideData', 'formData', 'hearingKey', 'formPre
 const NO_CACHE_ACTIONS = new Set(['hearingKey', 'formPrev']);
 
 // 取ってよい呼び出し元。ご案内ページとフォームは GitHub Pages にある
+// ⭐ 2026-12-17 GitHub 移行：web を yui-gift へ移すので yui-gift.github.io を足した。
+//    旧URL（yui-biz.github.io/web/…）は印字済みで、転送ページ経由で yui-gift に来る。
+//    yui-biz.github.io は移行が落ち着くまで残す（外すかは後で判断）。
 const ALLOWED_ORIGINS = new Set([
   'https://yui-biz.github.io',
+  'https://yui-gift.github.io',
 ]);
 
 function corsHeaders(origin) {
