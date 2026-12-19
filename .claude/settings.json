@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Gmail__create_draft|mcp__Gmail__update_draft|mcp__Gmail__send_message|mcp__Gmail__reply|mcp__Gmail__forward",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gmail_guard.py\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__Gmail__create_draft",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gmail_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
